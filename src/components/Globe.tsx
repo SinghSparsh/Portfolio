@@ -1,40 +1,60 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import createGlobe from "cobe";
 
 export default function Globe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pointerInteracting = useRef<number | null>(null);
+  const pointerInteractionMovement = useRef(0);
+
+  const onPointerDown = useCallback((e: React.PointerEvent) => {
+    pointerInteracting.current = e.clientX - pointerInteractionMovement.current;
+  }, []);
+
+  const onPointerUp = useCallback(() => {
+    pointerInteracting.current = null;
+  }, []);
+
+  const onPointerOut = useCallback(() => {
+    pointerInteracting.current = null;
+  }, []);
+
+  const onPointerMove = useCallback((e: React.PointerEvent) => {
+    if (pointerInteracting.current !== null) {
+      pointerInteractionMovement.current = e.clientX - pointerInteracting.current;
+    }
+  }, []);
 
   useEffect(() => {
     let phi = 0;
     let animationId: number;
-
-    const canvas = canvasRef.current!;
-    const width = canvas.offsetWidth;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
     const globe = createGlobe(canvas, {
       devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+      width: 600 * 2,
+      height: 600 * 2,
       phi: 0,
-      theta: 0.3,
+      theta: 0.25,
       dark: 1,
-      diffuse: 3,
+      diffuse: 1.2,
       mapSamples: 16000,
-      mapBrightness: 1.2,
-      baseColor: [0.15, 0.15, 0.2],
-      markerColor: [0.39, 0.4, 0.95],
-      glowColor: [0.15, 0.15, 0.3],
+      mapBrightness: 6,
+      baseColor: [0.12, 0.08, 0.08],
+      markerColor: [0.86, 0.15, 0.15],
+      glowColor: [0.2, 0.05, 0.05],
       markers: [
-        { location: [28.6139, 77.209], size: 0.07 },
-        { location: [23.0225, 72.5714], size: 0.04 },
+        { location: [28.6139, 77.209], size: 0.08 },
+        { location: [23.0225, 72.5714], size: 0.05 },
       ],
     });
 
     function animate() {
-      phi += 0.003;
-      globe.update({ phi });
+      phi += 0.005;
+      const r = pointerInteractionMovement.current;
+      globe.update({ phi: phi + r / 200 });
       animationId = requestAnimationFrame(animate);
     }
     animationId = requestAnimationFrame(animate);
@@ -46,13 +66,25 @@ export default function Globe() {
   }, []);
 
   return (
-    <div className="relative aspect-square w-full max-w-[500px]">
+    <div
+      className="relative w-[600px] h-[600px]"
+      style={{
+        maskImage:
+          "radial-gradient(circle at 50% 50%, black 40%, transparent 75%)",
+        WebkitMaskImage:
+          "radial-gradient(circle at 50% 50%, black 40%, transparent 75%)",
+      }}
+    >
       <canvas
         ref={canvasRef}
-        className="w-full h-full"
-        style={{ contain: "layout paint size" }}
+        width={1200}
+        height={1200}
+        className="w-full h-full cursor-grab active:cursor-grabbing"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerOut={onPointerOut}
+        onPointerMove={onPointerMove}
       />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_40%,#0a0a0a_70%)] pointer-events-none" />
     </div>
   );
 }

@@ -27,7 +27,7 @@ export const PERSONAL = {
   linkedin: "https://www.linkedin.com/in/sparsh-singh-bb920a242",
   github: "https://github.com/SinghSparsh",
   location: "Delhi, India",
-  bio: "Full-stack developer specializing in scalable systems, real-time applications, and AI-powered solutions. Currently building high-performance routing engines and distributed systems at Avataar.",
+  bio: "Full-stack engineer building systems that scale — from backend infrastructure and real-time applications to mobile and AI. Focused on performance, reliability, and clean architecture.",
 };
 
 export const EXPERIENCE = [
@@ -62,21 +62,28 @@ export const PROJECTS = [
     description:
       "Full-stack app with live cursors, instant notifications, and nested commenting. Integrated Clerk auth and Sentry monitoring with Next.js SSR.",
     tech: ["Next.js", "React", "Liveblocks", "TypeScript", "Tailwind"],
-    link: "#",
+    link: "https://github.com/SinghSparsh/Realtime_dma",
   },
   {
     title: "Distracted Driving Detection",
     description:
-      "Real-time driver distraction detection using Mediapipe Holistic and PCA. Achieved 96% accuracy across mobile usage and drowsiness scenarios.",
+      "Real-time driver distraction detection using Mediapipe Holistic and PCA. Achieved 96% accuracy across mobile usage and drowsiness scenarios on a custom dataset of 501 landmarks.",
     tech: ["Python", "OpenCV", "Mediapipe", "ML/DL"],
-    link: "#",
+    link: "https://github.com/SinghSparsh/Computer_Vison_Project",
   },
   {
     title: "Professional Networking Platform",
     description:
       "Networking platform with profile creation, skill management, connections, and post interactions. React Query for optimized state sync.",
     tech: ["MongoDB", "Express", "React", "Node.js", "Tailwind"],
-    link: "#",
+    link: "https://github.com/SinghSparsh/networking-social-media",
+  },
+  {
+    title: "MediGuide — Brain Stroke Prediction",
+    description:
+      "ML system for predicting brain strokes on a highly imbalanced dataset (1.8% positive). Used SMOTE variants + ensemble voting classifier (Random Forest + KNN) achieving 99% accuracy and 0.99 AUC-ROC.",
+    tech: ["Python", "Scikit-learn", "SMOTE", "ANN", "Random Forest"],
+    link: "https://github.com/SinghSparsh/MEDIGUIDE",
   },
 ];
 

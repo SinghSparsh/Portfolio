@@ -3,7 +3,7 @@ import { Space_Grotesk, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space",
@@ -23,7 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("antialiased", spaceGrotesk.variable, "font-sans", geist.variable)}>
+    <html
+      lang="en"
+      className={cn("antialiased", spaceGrotesk.variable, geist.variable)}
+    >
       <body className="font-[family-name:var(--font-space)] min-h-screen">
         {children}
       </body>

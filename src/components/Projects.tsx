@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { PROJECTS } from "@/lib/data";
-import { FiExternalLink } from "react-icons/fi";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
 
 export default function Projects() {
   const ref = useRef(null);
@@ -11,44 +11,46 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-24 relative">
-      {/* Subtle gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/[0.02] to-transparent pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-6 relative" ref={ref}>
+      <div className="max-w-6xl mx-auto px-6" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
+          className="mb-14"
         >
-          <h2 className="text-3xl font-bold mb-2">Projects</h2>
-          <p className="text-muted mb-12">Things I&apos;ve built</p>
+          <h2 className="text-3xl font-bold mb-2">
+            Projects
+          </h2>
+          <p className="text-muted-foreground">Things I&apos;ve built</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {PROJECTS.map((project, i) => (
             <motion.a
               key={i}
               href={project.link}
-              className="group p-6 rounded-2xl bg-card border border-border hover:border-accent/30 transition-all duration-300 flex flex-col"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-card p-6 flex flex-col group hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.15)] transition-shadow duration-500"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
-              {/* Top accent line */}
-              <div className="h-1 w-12 rounded-full bg-gradient-to-r from-accent to-purple-500 mb-5 group-hover:w-20 transition-all duration-300" />
+              {/* Accent line */}
+              <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-red-700 via-red-500 to-red-400 mb-5 group-hover:w-full transition-all duration-700" />
 
               <div className="flex items-start justify-between mb-3">
-                <h3 className="text-lg font-semibold group-hover:text-accent-light transition-colors">
+                <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                   {project.title}
                 </h3>
-                <FiExternalLink
-                  className="text-muted/40 group-hover:text-accent-light transition-colors mt-1 shrink-0 ml-2"
-                  size={16}
-                />
+                <div className="flex gap-2 shrink-0 ml-2">
+                  <FiGithub className="text-muted-foreground/30 group-hover:text-muted-foreground transition-colors" size={15} />
+                  <FiExternalLink className="text-muted-foreground/30 group-hover:text-primary transition-colors" size={15} />
+                </div>
               </div>
 
-              <p className="text-sm text-muted/70 leading-relaxed flex-1 mb-5">
+              <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
                 {project.description}
               </p>
 
@@ -56,7 +58,7 @@ export default function Projects() {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 text-[11px] rounded-md bg-accent/8 text-accent-light border border-accent/10"
+                    className="px-2.5 py-1 text-[10px] rounded-md bg-primary/8 text-primary/80 border border-primary/10 group-hover:border-primary/20 transition-colors"
                   >
                     {t}
                   </span>
